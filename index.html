@@ -327,7 +327,7 @@
     <section id="veille" class="section">
       <div class="container">
         <h2>Veille</h2>
-        <p class="intro">Deux sujets que je suis de près, parce qu'ils touchent directement le métier d'admin. Dernière mise à jour : décembre 2026.</p>
+        <p class="intro">Deux sujets que je suis de près, parce qu'ils touchent directement l'administration et la sécurité des systèmes. Dernière mise à jour : décembre 2026.</p>
 
         <div class="veille">
 
@@ -339,7 +339,7 @@
               <div>
                 <h4>Pourquoi ce sujet</h4>
                 <p>
-                  Un admin systèmes et réseaux est le premier à devoir appliquer un correctif quand une faille sort.
+                  Quand une faille critique sort, c'est l'équipe infrastructure et sécurité qui doit réagir en premier.
                   Si on rate une alerte sur un pare-feu, un VPN ou un hyperviseur, c'est toute l'entreprise qui est exposée.
                 </p>
 
@@ -349,6 +349,19 @@
                   <li><strong>Les hyperviseurs</strong> comme VMware ESXi, de plus en plus visés par les rançongiciels, parce qu'en chiffrant un seul serveur on bloque toutes les VM</li>
                   <li><strong>Le Patch Tuesday</strong> de Microsoft, le deuxième mardi de chaque mois, pour savoir quels correctifs Windows passer en priorité</li>
                   <li><strong>Les fins de support</strong>, comme celle de Windows 10 en octobre 2025 : un système qui ne reçoit plus de mises à jour devient une porte d'entrée</li>
+                </ul>
+
+                <h4>Exemples récents</h4>
+                <ul>
+                  <li><strong>Pare-feux Cisco ASA et FTD (décembre 2026)</strong>. Une faille critique dans le serveur web du VPN,
+                    exploitée depuis novembre avant même la sortie du correctif. Le CERT-FR a publié une alerte le 17 décembre
+                    (CERTFR-2026-ALE-023). C'est exactement le cas d'un équipement exposé sur Internet à corriger en priorité.</li>
+                  <li><strong>Patch Tuesday de décembre 2026</strong>. Plus de 1 300 failles corrigées par Microsoft le 8 décembre,
+                    dont deux déjà exploitées, dans Exchange Server et Azure API Management. Impossible de tout installer le jour même,
+                    d'où l'intérêt de commencer par ce qui est activement exploité.</li>
+                  <li><strong>VMware ESXi (février 2026)</strong>. La CISA a confirmé que des groupes de rançongiciels exploitaient
+                    une faille d'ESXi corrigée depuis mars 2025. Dans certaines attaques, l'entrée s'était faite par un VPN SonicWall
+                    compromis. Un correctif disponible ne protège que s'il est réellement appliqué.</li>
                 </ul>
 
                 <h4>Ce que j'en retiens</h4>
@@ -364,7 +377,7 @@
 
                 <h4>Sources</h4>
                 <ul>
-                  <li><a href="https://www.cert.ssi.gouv.fr/" target="_blank">CERT-FR</a> : alertes et avis de sécurité</li>
+                  <li><a href="https://cert.cyber.gouv.fr/" target="_blank">CERT-FR</a> : alertes et avis de sécurité</li>
                   <li><a href="https://msrc.microsoft.com/update-guide" target="_blank">Microsoft MSRC</a> : correctifs Windows</li>
                   <li><a href="https://www.it-connect.fr/" target="_blank">IT-Connect</a> : actus et tutos en français</li>
                   <li><a href="https://www.bleepingcomputer.com/" target="_blank">BleepingComputer</a> : actus cyber en anglais</li>
@@ -393,6 +406,8 @@
                   <li>Des mesures de sécurité obligatoires : gestion des risques, MFA, sauvegardes, gestion des accès, sécurité des fournisseurs</li>
                   <li>Un incident important doit être signalé vite : une première alerte en 24 h, une notification en 72 h, puis un rapport final</li>
                   <li>La direction est directement responsable de la cybersécurité de l'entreprise</li>
+                  <li>Des sanctions lourdes, jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial pour une entité essentielle,
+                    et jusqu'à 7 M€ ou 1,4 % pour une entité importante. Les collectivités n'ont pas d'amende, mais restent soumises aux obligations et aux contrôles</li>
                 </ul>
 
                 <h4>Où en est la France ?</h4>
@@ -408,14 +423,14 @@
                 <h4>Pourquoi ça m'intéresse</h4>
                 <p>
                   Beaucoup de ce que demande NIS2, je l'ai déjà mis en place en stage : MFA, inventaire du parc, supervision.
-                  Les entreprises vont avoir besoin d'admins qui connaissent ces règles.
+                  Les entreprises vont avoir besoin de profils capables d'appliquer ces règles au quotidien.
                 </p>
 
                 <h4>Sources</h4>
                 <ul>
                   <li><a href="https://monespacenis2.cyber.gouv.fr/" target="_blank">MonEspaceNIS2</a> : le site de l'ANSSI dédié</li>
                   <li><a href="https://next.ink/" target="_blank">Next</a> : suivi du projet de loi au Parlement</li>
-                  <li><a href="https://www.cnil.fr/" target="_blank">CNIL</a> : RGPD et données personnelles</li>
+                  <li><a href="https://www.it-connect.fr/nis-2-loi-resilience-adoptee/" target="_blank">IT-Connect</a> : adoption de la loi Résilience</li>
                 </ul>
               </aside>
             </div>
