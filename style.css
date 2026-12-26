@@ -511,6 +511,14 @@ h1 {
   font-size: 0.95rem;
 }
 
+.project p + p {
+  margin-top: 12px;
+}
+
+.project-head + p {
+  margin-top: 14px;
+}
+
 .steps {
   padding-left: 18px;
   font-size: 0.95rem;
