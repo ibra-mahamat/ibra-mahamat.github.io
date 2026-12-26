@@ -65,12 +65,12 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // chaque ligne : [type, texte]. "cmd" = ce que je tape, "out" = la réponse
 const lignes = [
   ["cmd", "whoami"],
-  ["out", "ibra - futur admin sys & réseaux"],
+  ["out", "ibra - étudiant en cybersécurité @ ESGI"],
   ["cmd", "cat stages.txt"],
   ["out", "HSP   -> Zabbix + GLPI sur 2 sites"],
   ["out", "SUEZ  -> support N1/N2, Intune, Autopilot"],
   ["cmd", "ping alternance.fr"],
-  ["ok", "64 bytes from alternance.fr: dispo dès nov. 2026"],
+  ["ok", "64 bytes from alternance.fr: dispo dès janv. 2027"],
 ];
 
 const term = document.getElementById("term");
