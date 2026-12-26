@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
 
@@ -192,20 +192,25 @@
               <h3>Supervision et tickets sur deux sites</h3>
               <span class="year">Stage HSP · 2026</span>
             </div>
-            <p>
-              Chez HSP, l'administrateur travaillait à distance et n'avait aucun moyen de savoir si le réseau
-              fonctionnait. Les demandes des utilisateurs arrivaient par WhatsApp ou par mail, et certaines se perdaient.
-            </p>
-            <p>
-              J'ai installé GLPI sur une VM Ubuntu Server pour centraliser les tickets, avec GLPI Inventory pour
-              recenser le matériel. Sur chaque site, Zabbix surveille le réseau et ouvre automatiquement un ticket
-              dans GLPI en cas de panne. L'imprimante est aussi suivie en SNMP, ce qui permet de voir le niveau de toner à distance.
-            </p>
-            <p>
-              Pour l'accès à distance, WireGuard ne passait pas car la box était derrière un <strong>CGNAT</strong>.
-              Je suis donc passé sur <strong>Tailscale</strong>, qui ne demande aucune ouverture de port.
-              Aujourd'hui, l'administrateur peut se connecter aux deux sites depuis chez lui.
-            </p>
+
+            <h4>Le problème</h4>
+            <p>L'administrateur travaillait à distance, sans aucune visibilité sur l'état du réseau. Les demandes arrivaient par WhatsApp ou par mail, sans suivi.</p>
+
+            <h4>Ce que j'ai mis en place</h4>
+            <ul class="steps">
+              <li>Des VM Ubuntu Server en IP fixe, pour que les outils restent joignables à la même adresse</li>
+              <li>GLPI pour centraliser les tickets, et GLPI Inventory pour recenser enfin le matériel</li>
+              <li>Zabbix sur chaque site, relié à GLPI, pour qu'une panne détectée ouvre automatiquement un ticket</li>
+              <li>L'imprimante supervisée en SNMP, pour suivre le niveau de toner sans se déplacer</li>
+            </ul>
+
+            <h4>Les difficultés</h4>
+            <p>Les notifications de GLPI ne partaient pas. J'ai dû corriger la configuration SMTP et lancer la tâche planifiée en ligne de commande.</p>
+            <p>Pour l'accès à distance, WireGuard était bien configuré mais rien ne passait. En testant le port, j'ai compris que la box était derrière un <strong>CGNAT</strong>. J'ai donc choisi <strong>Tailscale</strong>, qui ne demande aucune ouverture de port.</p>
+
+            <h4>Le résultat</h4>
+            <p>Les demandes sont tracées, les pannes remontent seules, et l'administrateur accède aux deux sites depuis chez lui.</p>
+
             <ul class="tags"><li>Zabbix</li><li>GLPI</li><li>SNMP</li><li>Ubuntu Server</li><li>Tailscale</li></ul>
           </article>
 
@@ -214,17 +219,22 @@
               <h3>DataNova</h3>
               <span class="year">Projet IPSSI · Février 2026</span>
             </div>
-            <p>
-              Ce projet consistait à refaire l'infrastructure d'une banque fictive, avec deux exigences : des services
-              toujours disponibles et un réseau cloisonné.
-            </p>
-            <p>
-              J'ai monté un cluster Proxmox VE en haute disponibilité, où les machines virtuelles redémarrent
-              sur un autre nœud si un serveur tombe. Le réseau est découpé en zones avec OPNsense et nftables, et
-              seuls les flux autorisés passent. L'infrastructure comprend un environnement Active Directory et un
-              environnement Ubuntu, installés avec Ansible, ainsi qu'une centralisation des journaux.
-              Grâce aux playbooks, toute l'infrastructure peut être reconstruite en quelques commandes.
-            </p>
+
+            <h4>Le problème</h4>
+            <p>Refaire l'infrastructure d'une banque fictive avec deux exigences. Les services ne doivent jamais s'arrêter, et les différentes parties du réseau ne doivent pas communiquer librement.</p>
+
+            <h4>Ce que j'ai mis en place</h4>
+            <ul class="steps">
+              <li>Un cluster Proxmox VE en haute disponibilité, pour que les VM redémarrent sur un autre nœud si un serveur tombe</li>
+              <li>Un réseau cloisonné en zones avec OPNsense et nftables, où seuls les flux autorisés passent</li>
+              <li>Un environnement Active Directory et un environnement Ubuntu</li>
+              <li>Des installations automatisées avec Ansible plutôt que faites à la main</li>
+              <li>Des journaux centralisés, pour savoir à tout moment ce qui se passe sur le réseau</li>
+            </ul>
+
+            <h4>Le résultat</h4>
+            <p>Grâce aux playbooks Ansible, toute l'infrastructure peut être reconstruite en quelques commandes au lieu de plusieurs heures de réinstallation.</p>
+
             <ul class="tags"><li>Proxmox</li><li>OPNsense</li><li>nftables</li><li>Ansible</li><li>Active Directory</li></ul>
           </article>
 
@@ -233,16 +243,21 @@
               <h3>NexaTech</h3>
               <span class="year">Audit de sécurité · IPSSI · Mai 2026</span>
             </div>
-            <p>
-              Le serveur web d'une entreprise fictive venait d'être attaqué. L'objectif était de comprendre comment
-              l'attaquant était entré, de corriger les failles et d'éviter une nouvelle intrusion.
-            </p>
-            <p>
-              L'analyse des journaux Apache a permis de retracer le parcours de l'attaquant. J'ai ensuite corrigé six
-              fichiers PHP vulnérables (injection SQL, XSS, IDOR, LFI et envoi de fichiers non filtré), durci la
-              configuration SSH et mis en place un pare-feu UFW. Des scripts Bash permettent de relancer l'audit en une
-              seule commande. Le projet s'est conclu par un plan de remédiation et un tableau de bord HTML récapitulant les corrections.
-            </p>
+
+            <h4>Le problème</h4>
+            <p>Le serveur web d'une entreprise fictive venait d'être attaqué. Il fallait comprendre comment l'attaquant était entré, corriger les failles et empêcher une nouvelle intrusion.</p>
+
+            <h4>Ce que j'ai mis en place</h4>
+            <ul class="steps">
+              <li>L'analyse des journaux Apache, pour retracer le parcours de l'attaquant</li>
+              <li>La correction de six fichiers PHP vulnérables (injection SQL, XSS, IDOR, LFI et envoi de fichiers non filtré)</li>
+              <li>Le durcissement de la configuration SSH et un pare-feu UFW</li>
+              <li>Des scripts Bash pour relancer l'audit en une seule commande</li>
+            </ul>
+
+            <h4>Le résultat</h4>
+            <p>Un plan de remédiation et un tableau de bord HTML qui récapitule les failles trouvées et les corrections apportées.</p>
+
             <ul class="tags"><li>OWASP Top 10</li><li>Apache</li><li>Bash</li><li>UFW</li><li>SSH</li></ul>
           </article>
 
@@ -251,16 +266,21 @@
               <h3>Homelab</h3>
               <span class="year">Projet perso · en cours</span>
             </div>
-            <p>
-              Pour pratiquer en dehors des cours, j'ai monté un petit système d'information chez moi, où je peux tester
-              et recommencer autant que nécessaire.
-            </p>
-            <p>
-              Proxmox fait tourner mes machines virtuelles. pfSense et OPNsense servent de pare-feu, avec des VLAN pour
-              séparer le réseau, et Pi-hole gère le DNS. J'y fais aussi tourner Active Directory, Zabbix, GLPI et Docker,
-              les mêmes outils qu'en entreprise. Prochaine étape, un switch et un routeur Cisco d'occasion pour
-              m'entraîner en ligne de commande.
-            </p>
+
+            <h4>Pourquoi</h4>
+            <p>En cours, la théorie prend beaucoup de place et le temps de pratique manque. J'ai donc monté un petit système d'information chez moi, pour tester, casser et recommencer autant que nécessaire.</p>
+
+            <h4>Ce que j'ai mis en place</h4>
+            <ul class="steps">
+              <li>Proxmox pour faire tourner toutes mes VM</li>
+              <li>pfSense et OPNsense en pare-feu, avec des VLAN pour séparer le réseau</li>
+              <li>Pi-hole pour le DNS, avec le blocage des publicités en prime</li>
+              <li>Active Directory, Zabbix, GLPI et Docker, les mêmes outils qu'en entreprise</li>
+            </ul>
+
+            <h4>La suite</h4>
+            <p>Trouver un switch et un routeur Cisco d'occasion pour m'entraîner en ligne de commande.</p>
+
             <ul class="tags"><li>Proxmox</li><li>pfSense</li><li>VLAN</li><li>Pi-hole</li><li>Docker</li></ul>
           </article>
 

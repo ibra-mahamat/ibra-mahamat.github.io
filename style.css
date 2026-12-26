@@ -512,11 +512,7 @@ h1 {
 }
 
 .project p + p {
-  margin-top: 12px;
-}
-
-.project-head + p {
-  margin-top: 14px;
+  margin-top: 8px;
 }
 
 .steps {
